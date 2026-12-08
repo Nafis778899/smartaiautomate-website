@@ -1,0 +1,360 @@
+﻿<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Automation Services | Mobile | Smart AI</title>
+  <meta name="description" content="AI automation, custom web design, AI voice agents and workflow automation for Toronto and Canadian businesses, with SEO, AEO and GEO built in.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700;800;900&family=Red+Hat+Mono:wght@400;500;600&family=Red+Hat+Text:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root {
+      /* Tokens copied from the Home page */
+      --home-bg: #050506;
+      --home-surface: #0c0d11;
+      --home-white: #ffffff;
+      --home-cream: #eceae4;
+      --home-silver: #c9ceda;
+      --home-muted: #737a8a;
+      --home-orange: #dd7a33;
+      --home-orange-light: #ffc48e;
+      --home-border: rgba(255, 255, 255, 0.08);
+      --accent: var(--home-orange-light);
+      --accent-2: var(--home-orange);
+      --text: var(--home-white);
+      --body: var(--home-silver);
+      --muted: var(--home-muted);
+      --panel: var(--home-surface);
+      --border: var(--home-border);
+      --border-strong: rgba(221, 122, 51, 0.35);
+    }
+    html, body { background: var(--home-bg) !important; }
+    html { overflow-x: hidden !important; }
+    .svc-page { background: var(--home-bg); color: var(--text); font-family: 'Red Hat Text', sans-serif; overflow: hidden; }
+    .svc-page *, .svc-page *::before, .svc-page *::after { box-sizing: border-box; }
+    .svc-wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+    .eyebrow { font-family: 'Red Hat Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin: 0 0 16px; }
+    .section-head h2 { font-family: 'Red Hat Display', sans-serif; font-size: clamp(30px, 4vw, 52px); font-weight: 800; line-height: 1.08; letter-spacing: -.03em; margin: 0 0 14px; color: #fff; }
+    .section-head p { font-size: 16px; line-height: 1.7; color: var(--body); max-width: 720px; margin: 0; }
+    .section { padding: 96px 0; border-bottom: 1px solid var(--border); position: relative; }
+    .section-alt { background: linear-gradient(180deg, rgba(221,122,51,.025), rgba(5,5,6,0)); }
+
+    /* Hero */
+    [data-framer-name="Hero"] { position: relative; padding: 84px 0 96px; border-bottom: 1px solid var(--border); }
+    [data-framer-name="Hero"] > [data-framer-name="Halo"] { position: absolute !important; pointer-events: none; z-index: 0; }
+    /* Keep nav links in normal flow instead of the Framer absolute-centering rule */
+    [data-framer-name="Nav"] [data-framer-name="Links"] { position: static !important; left: auto !important; transform: none !important; }
+    [data-framer-name="Nav"] .brand-mark { white-space: nowrap !important; text-decoration: none !important; font-size: 17px; }
+    @media (min-width: 810px) and (max-width: 1180px) {
+      [data-framer-name="Nav"] [data-framer-name="Bar"] { padding: 0 18px !important; gap: 12px !important; }
+      [data-framer-name="Nav"] [data-framer-name="Links"] { gap: 16px !important; }
+      [data-framer-name="Nav"] [data-framer-name="Links"] a { font-size: 11px !important; letter-spacing: .02em !important; }
+    }
+    .hero-inner { position: relative; z-index: 1; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; background: rgba(255,255,255,.04); font-size: 13px; color: var(--text); }
+    .hero-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    .hero-inner h1 { font-family: 'Red Hat Display', sans-serif; font-size: clamp(42px, 6.2vw, 82px); font-weight: 800; line-height: 1.02; letter-spacing: -.045em; margin: 28px 0 18px; color: #fff; max-width: 900px; }
+    .hero-inner h1 .accent { color: var(--accent); }
+    .hero-tagline { font-family: 'Red Hat Mono', monospace; font-size: 13px; letter-spacing: .16em; color: var(--accent); text-transform: uppercase; margin: 0 0 28px; }
+    .hero-lede { font-size: 17px; line-height: 1.75; color: var(--body); max-width: 760px; margin: 0 0 36px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 999px; font-size: 15px; font-weight: 700; text-decoration: none; transition: transform .25s ease, box-shadow .25s ease, background .25s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #170b03; box-shadow: 0 10px 34px -10px rgba(221,122,51,.55); }
+    .btn-ghost { border: 1px solid var(--border); color: var(--text); background: rgba(255,255,255,.03); }
+    .btn-ghost:hover { background: rgba(255,255,255,.07); }
+    .hero-note { margin-top: 24px; font-size: 13px; color: var(--muted); }
+
+    /* Feature cards */
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 64px; }
+    .feature { border: 1px solid var(--border); border-radius: 20px; padding: 30px; background: var(--panel); transition: border-color .3s ease, transform .3s ease; }
+    .feature:hover { border-color: var(--border-strong); transform: translateY(-4px); }
+    .feature .kicker { font-family: 'Red Hat Mono', monospace; font-size: 11px; letter-spacing: .16em; color: var(--accent); text-transform: uppercase; }
+    .feature h3 { font-family: 'Red Hat Display', sans-serif; font-size: 24px; font-weight: 700; margin: 16px 0 10px; color: #fff; }
+    .feature p { font-size: 14px; line-height: 1.65; color: var(--body); margin: 0 0 22px; }
+    .feature .meta { font-size: 12px; color: var(--accent); font-family: 'Red Hat Mono', monospace; letter-spacing: .08em; }
+    .feature a.link { display: inline-block; margin-top: 18px; color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 600; }
+
+    /* Offer */
+    .offer { margin-top: 24px; border: 1px solid var(--border-strong); border-radius: 20px; padding: 34px; background: linear-gradient(120deg, rgba(221,122,51,.08), rgba(5,5,6,0)); display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between; }
+    .offer h3 { font-family: 'Red Hat Display', sans-serif; font-size: 28px; margin: 0 0 8px; color: #fff; }
+    .offer p { color: var(--body); margin: 0; max-width: 640px; line-height: 1.6; }
+    .offer .eyebrow { color: var(--accent); }
+
+    /* Generic card grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 44px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 44px; }
+    .card { border: 1px solid var(--border); border-radius: 18px; padding: 26px; background: var(--panel); transition: border-color .3s ease, transform .3s ease; }
+    .card:hover { border-color: var(--border-strong); transform: translateY(-3px); }
+    .card .num { font-family: 'Red Hat Mono', monospace; font-size: 12px; color: var(--accent); letter-spacing: .12em; }
+    .card h3 { font-family: 'Red Hat Display', sans-serif; font-size: 19px; font-weight: 700; color: #fff; margin: 14px 0 10px; }
+    .card p { font-size: 14px; line-height: 1.65; color: var(--body); margin: 0 0 16px; }
+    .card .tag { display: inline-block; font-family: 'Red Hat Mono', monospace; font-size: 11px; letter-spacing: .08em; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px; }
+    .card .cta { display: inline-block; margin-top: 16px; color: var(--accent); text-decoration: none; font-weight: 600; font-size: 14px; }
+
+    /* Pipeline */
+    .pipeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 44px; }
+    .step { border: 1px solid var(--border); border-radius: 18px; padding: 24px; background: var(--panel); }
+    .step .num { font-family: 'Red Hat Mono', monospace; font-size: 13px; color: var(--accent); }
+    .step h3 { font-family: 'Red Hat Display', sans-serif; font-size: 17px; color: #fff; margin: 14px 0 8px; }
+    .step .sub { font-size: 12px; color: var(--accent); font-family: 'Red Hat Mono', monospace; margin: 0 0 10px; }
+    .step p { font-size: 13px; line-height: 1.6; color: var(--body); margin: 0; }
+
+    /* Why list */
+    .why-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 44px; }
+    .why { padding: 24px 0; border-bottom: 1px solid var(--border); }
+    .why h3 { font-family: 'Red Hat Display', sans-serif; font-size: 19px; color: #fff; margin: 0 0 8px; }
+    .why p { font-size: 14px; color: var(--body); line-height: 1.6; margin: 0; }
+
+    /* CTA */
+    .cta-band { text-align: center; padding: 96px 0; }
+    .cta-band h2 { font-family: 'Red Hat Display', sans-serif; font-size: clamp(32px, 5vw, 60px); font-weight: 800; letter-spacing: -.04em; color: #fff; margin: 0 0 18px; }
+    .cta-band p { color: var(--body); font-size: 17px; margin: 0 0 30px; }
+
+    /* Footer */
+    .svc-footer { border-top: 1px solid var(--border); padding: 40px 0; background: rgba(255,255,255,.012); }
+    .svc-footer .cols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; }
+    .svc-footer h4 { font-family: 'Red Hat Mono', monospace; font-size: 12px; letter-spacing: .18em; color: var(--accent); margin: 0 0 16px; }
+    .svc-footer p, .svc-footer a { color: var(--body); font-size: 14px; line-height: 1.9; text-decoration: none; display: block; }
+    .svc-footer a:hover { color: var(--accent); }
+    .svc-footer .bottom { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+    .brand-mark { font-family: 'Red Hat Display', sans-serif; font-weight: 800; font-size: 20px; color: #fff; letter-spacing: -.02em; }
+
+    @media (max-width: 980px) {
+      .feature-grid, .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .pipeline { grid-template-columns: repeat(2, 1fr); }
+      .svc-footer .cols { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .svc-wrap { padding: 0 20px; }
+      .section { padding: 64px 0; }
+      .feature-grid, .grid-3, .grid-2, .pipeline, .why-grid { grid-template-columns: 1fr; }
+      .hero-inner h1 { font-size: 40px; }
+      .svc-footer .cols { grid-template-columns: 1fr; }
+      .offer { padding: 24px; }
+    }
+  </style>
+<meta name="author" content="Smart AI">
+<meta name="robots" content="noindex, follow">
+<meta name="keywords" content="AI automation Toronto, AI voice agents, custom web design Toronto, local SEO, generative engine optimization, GEO, AEO, answer engine optimization, AI search optimization, ChatGPT, Gemini, Grok, Claude, Perplexity, Bing, Google, workflow automation, responsive websites, Toronto web design">
+<meta name="geo.region" content="CA-ON">
+<meta name="geo.placename" content="Toronto, Ontario, Canada">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Smart AI">
+    <meta property="og:image" content="https://framerusercontent.com/images/J0I1EBzxvb4aCJrBTNynAufj3E.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Smart AI — AI automation, web design and AI search services in Toronto, Canada">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://framerusercontent.com/images/J0I1EBzxvb4aCJrBTNynAufj3E.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","telephone":"+16477938767","contactPoint":{"@type":"ContactPoint","telephone":"+16477938767","email":"smartaiautomatenow@gmail.com","contactType":"sales","areaServed":"CA","availableLanguage":["en"]},"potentialAction":{"@type":"ReserveAction","name":"Book a 30-minute consultation","target":{"@type":"EntryPoint","urlTemplate":"https://cal.com/sam-sammy-p72wxp/30min","actionPlatform":["http://schema.org/DesktopWebPlatform","http://schema.org/MobileWebPlatform"]},"result":{"@type":"Reservation","name":"30-minute AI and web design consultation"}},"@id":"https://smartaiautomate.com/#organization","name":"Smart AI","url":"https://smartaiautomate.com/","email":"smartaiautomatenow@gmail.com","description":"Toronto-based AI automation and web design studio.","areaServed":{"@type":"City","name":"Toronto"},"address":{"@type":"PostalAddress","addressLocality":"Toronto","addressRegion":"ON","addressCountry":"CA"},"logo":{"@type":"ImageObject","url":"https://framerusercontent.com/images/cv4OlS3Zkl9rhrHmbbdmGzlC6hU.png"}},{"@type":"WebSite","@id":"https://smartaiautomate.com/#website","url":"https://smartaiautomate.com/","name":"Smart AI","publisher":{"@id":"https://smartaiautomate.com/#organization"},"inLanguage":"en-CA"},{"@type":"WebPage","@id":"https://smartaiautomate.com/services#webpage","url":"https://smartaiautomate.com/services","name":"Services — Smart AI Automation | AI Automation & Web Design, Toronto","description":"Smart AI is a Toronto-based AI automation and web design studio. We build custom-coded responsive websites, AI voice agents and workflow automations with local SEO, GEO and AEO optimization so businesses are found by Google, Bing, ChatGPT, Gemini, Grok, Claude and Perplexity. Transparent pricing from $100.","isPartOf":{"@id":"https://smartaiautomate.com/#website"},"about":{"@id":"https://smartaiautomate.com/#organization"},"inLanguage":"en-CA"},{"@type":"Service","name":"AI automation, web design and search optimization","serviceType":"AI automation, web design, SEO, AEO, GEO and AI voice agents","provider":{"@id":"https://smartaiautomate.com/#organization"},"areaServed":[{"@type":"City","name":"Toronto"},{"@type":"AdministrativeArea","name":"Ontario"},{"@type":"Country","name":"Canada"}],"offers":{"@type":"Offer","priceRange":"$100-$300"},"@id":"https://smartaiautomate.com/services#service","url":"https://smartaiautomate.com/services"}]}</script>
+<meta property="og:title" content="AI Automation Services | Mobile | Smart AI">
+<link rel="canonical" href="https://smartaiautomate.com/services">
+<meta property="og:url" content="https://smartaiautomate.com/services">
+<meta property="og:description" content="AI automation, custom web design, AI voice agents and workflow automation for Toronto and Canadian businesses, with SEO, AEO and GEO built in.">
+<meta name="twitter:title" content="AI Automation Services | Mobile | Smart AI">
+<meta name="twitter:description" content="AI automation, custom web design, AI voice agents and workflow automation for Toronto and Canadian businesses, with SEO, AEO and GEO built in.">
+
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="shortcut icon" href="favicon.svg">
+</head>
+<body class="svc-page">
+
+  <!-- Nav (uses project nav structure so app.js menu + metallic hover work) -->
+  <div data-framer-name="Nav">
+    <div data-framer-name="Bar" style="display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:72px;gap:18px;">
+      <a href="index.html" class="brand-mark"><span class="logo-dots"><i></i><i></i><i></i></span><span class="logo-smart">smart</span><span class="logo-ai">ai</span></a>
+      <div data-framer-name="Links" style="display:flex;align-items:center;gap:28px;">
+        <div><a name="Home" href="index.html">Home</a></div>
+        <div><a name="Services" href="services.html">Services</a></div>
+        <div><a name="Testimonial" href="testimonial.html">Testimonial</a></div>
+        <div><a name="Case studies" href="about.html">About</div>
+        <div><a name="Pricing" href="pricing.html">Pricing</a></div>
+        <div><a name="Contact" href="contact.html">Contact Us</a></div>
+      </div>
+      <div data-framer-name="Actions" style="display:flex;align-items:center;gap:10px;">
+        <a name="Client login" href="faq.html">FAQ</a>
+        <a name="Book a call" href="https://cal.com/sam-sammy-p72wxp/30min" target="_blank" rel="noopener noreferrer">Book Consultation</a>
+        <div data-framer-name="Menu Trigger" data-highlight="true" tabindex="0" role="button" aria-label="Open menu" style="position:relative;width:44px;height:44px;background:rgba(255,255,255,0.08);border-radius:12px;cursor:pointer;flex:0 0 auto;"><div data-framer-name="Line Top" style="position:absolute;left:13px;top:18px;width:18px;height:2px;background:#fff;border-radius:1px;transform:none;"></div><div data-framer-name="Line Bottom" style="position:absolute;left:13px;bottom:18px;width:18px;height:2px;background:#fff;border-radius:1px;transform:none;"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- HERO (Halo is a direct child so styles.css applies the exact Home geometry) -->
+    <section data-framer-name="Hero" id="s01">
+      <div data-framer-name="Halo"></div>
+      <div class="svc-wrap hero-inner">
+        <span class="hero-badge"><span class="dot"></span> Toronto-based · Operating Globally</span>
+        <h1>AI Automation &amp; Web Design that <span class="accent">grows your business</span></h1>
+        <p class="hero-tagline">Build smarter. Automate faster. Grow bigger.</p>
+        <p class="hero-lede">Smart AI is a Toronto-based AI automation and web design company helping businesses automate repetitive work, improve customer experiences, and grow with practical AI. We build AI chatbots, AI agents, workflow automations, CRM integrations, AI-search-ready websites, and conversion-focused web experiences for businesses worldwide.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://cal.com/sam-sammy-p72wxp/30min" target="_blank" rel="noopener noreferrer" href="https://cal.com/sam-sammy-p72wxp/30min" target="_blank" rel="noopener noreferrer">Get Started →</a>
+          <a class="btn btn-ghost" href="#capabilities">View Services ↓</a>
+        </div>
+        <p class="hero-note">✓ We reply within one business day with a tailored plan.</p>
+
+        <div class="feature-grid">
+          <article class="feature">
+            <span class="kicker">Live Voice &amp; Text AI</span>
+            <h3>Voice+Chat Agent</h3>
+            <p>24/7 autonomous conversational voice and chat agents that qualify leads, answer customer questions, and book appointments automatically with sub-second latency.</p>
+            <span class="meta">&lt; 450ms Latency · Live Voice</span><br>
+            <a class="link" href="contact.html">Launch Agent →</a>
+          </article>
+          <article class="feature">
+            <span class="kicker">Professional Websites</span>
+            <h3>Web Design</h3>
+            <p>Modern, high-converting responsive web applications engineered for speed and optimized so ChatGPT, Perplexity, and Claude cite your business as the verified answer.</p>
+            <span class="meta">100/100 Core Vitals · AI Search</span><br>
+            <a class="link" href="contact.html">Explore Web Design →</a>
+          </article>
+          <article class="feature">
+            <span class="kicker">Workflow Intelligence</span>
+            <h3>AI Automation</h3>
+            <p>End-to-end automated pipelines connecting your CRM, emails, calendars, Slack, and internal databases into self-executing business workflows with zero data loss.</p>
+            <span class="meta">60+ Integrated Tools · Zero Drift</span><br>
+            <a class="link" href="contact.html">Explore Workflows →</a>
+          </article>
+        </div>
+
+        <div class="offer">
+          <div>
+            <p class="eyebrow" style="margin-bottom:10px;">Special Launch Offer</p>
+            <h3>Starting at just $100 — Website + Free AI Voice &amp; Chat Agent</h3>
+            <p>Complete professional website launch package for just $100, bundled with a free conversational AI voice &amp; chat assistant to convert visitors into booked clients 24/7.</p>
+          </div>
+          <a class="btn btn-primary" href="contact.html">Claim $100 Package</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core capabilities -->
+    <section class="section section-alt" id="capabilities">
+      <div class="svc-wrap">
+        <p class="eyebrow">Core Capabilities &amp; Architecture</p>
+        <div class="section-head">
+          <h2>AI Systems Built for Impact</h2>
+          <p>Built for teams ready to move fast, cut waste, and win bigger with AI. Get fully-built, battle-tested AI systems—done right, delivered fast.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card"><span class="num">01</span><h3>AI Voice &amp; Chat Agents</h3><p>Sub-second latency voice responses &amp; custom knowledge fine-tuning.</p></div>
+          <div class="card"><span class="num">02</span><h3>Workflow Automation</h3><p>Multi-app sync with self-healing webhooks and zero data drift.</p></div>
+          <div class="card"><span class="num">03</span><h3>CRM &amp; Pipeline Intelligence</h3><p>Real-time lead scoring &amp; automated route-to-closer assignments.</p></div>
+          <div class="card"><span class="num">04</span><h3>Smart Email Sequences</h3><p>High deliverability engines with spam avoidance heuristics.</p></div>
+          <div class="card"><span class="num">05</span><h3>Autonomous Scheduling</h3><p>Cal.com / Calendly synchronization with instant timezone math.</p></div>
+          <div class="card"><span class="num">06</span><h3>Modern Web Engineering</h3><p>Sub-second load times with editorial-grade responsive design.</p></div>
+          <div class="card"><span class="num">07</span><h3>AI Search Optimization</h3><p>Schema and entity positioning so AI assistants cite your brand.</p></div>
+          <div class="card"><span class="num">08</span><h3>Autonomous Agent Swarms</h3><p>Auditable runs with multi-tool chaining and human approvals.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Automation Solutions -->
+    <section class="section">
+      <div class="svc-wrap">
+        <p class="eyebrow">01 — Autonomous Systems</p>
+        <div class="section-head">
+          <h2>AI Automation Solutions</h2>
+          <p>Production-grade AI workflows that replace repetitive work, reduce costs, and scale your operations without scaling headcount.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card"><span class="num">01</span><h3>AI Chatbots</h3><p>Conversational assistants trained on your data — qualify leads, support customers, and close sales 24/7.</p><span class="tag">GPT-powered</span><a class="cta" href="contact.html">Deploy →</a></article>
+          <article class="card"><span class="num">02</span><h3>Workflow Automation</h3><p>Connect apps, automate handoffs, and let your team focus on work that matters.</p><span class="tag">No-code flows</span><a class="cta" href="contact.html">Deploy →</a></article>
+          <article class="card"><span class="num">03</span><h3>CRM Integrations</h3><p>Unify customer data, automate enrichment, and trigger personalised journeys across your stack.</p><span class="tag">HubSpot</span><a class="cta" href="contact.html">Deploy →</a></article>
+          <article class="card"><span class="num">04</span><h3>Email Automation</h3><p>Behavioral sequences, AI copywriting, and inbox-aware scheduling that drives real engagement.</p><span class="tag">Smart sequences</span><a class="cta" href="contact.html">Deploy →</a></article>
+          <article class="card"><span class="num">05</span><h3>Appointment Scheduling</h3><p>AI-assisted booking, calendar routing, and no-show recovery that fills your calendar.</p><span class="tag">Calendar sync</span><a class="cta" href="contact.html">Deploy →</a></article>
+          <article class="card"><span class="num">06</span><h3>AI Agents</h3><p>Autonomous agents that execute multi-step tasks — research, outreach, analysis — on autopilot.</p><span class="tag">Tool use</span><a class="cta" href="contact.html">Deploy →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Search -->
+    <section class="section section-alt">
+      <div class="svc-wrap">
+        <p class="eyebrow">02 — SEO &amp; AI Search Optimization</p>
+        <div class="section-head">
+          <h2>Make your business easier for AI to find, understand, and recommend.</h2>
+          <p>Google isn't the only place people search anymore. People increasingly ask ChatGPT, Claude, Gemini, and other AI assistants for recommendations. Smart AI helps businesses improve how their websites are understood by search engines and AI systems.</p>
+        </div>
+        <p class="eyebrow" style="margin-top:48px;">The AI Recommendation Pipeline</p>
+        <h3 style="font-family:'Red Hat Display',sans-serif;font-size:26px;color:#fff;margin:0 0 4px;">How AI Discovers and Recommends Your Brand</h3>
+        <div class="pipeline">
+          <div class="step"><span class="num">01</span><h3>Website</h3><p class="sub">Your content, products, and services</p><p>Structured with schema, entity relationships, and metadata so search engines and AI assistants accurately interpret and recommend your brand.</p></div>
+          <div class="step"><span class="num">02</span><h3>Search Index</h3><p class="sub">Real-Time Web Crawling</p><p>Semantic indexing, vector databases, and knowledge base embeddings parsed by search crawlers.</p></div>
+          <div class="step"><span class="num">03</span><h3>AI Assistants &amp; LLMs</h3><p class="sub">ChatGPT, Claude, Gemini</p><p>Frontier AI models evaluate verified citations to formulate authoritative direct recommendations.</p></div>
+          <div class="step"><span class="num">04</span><h3>Customer Recommendation</h3><p class="sub">High-Intent Conversions</p><p>Your business delivered as the authoritative, trusted recommendation when prospective buyers ask.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Web Designing -->
+    <section class="section">
+      <div class="svc-wrap">
+        <p class="eyebrow">03 — Web Designing</p>
+        <div class="section-head">
+          <h2>Web Designing That Works as Hard as Your Business.</h2>
+          <p>Beautiful, fast, responsive websites built with modern UI/UX to convert casual visitors into lifetime customers.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card"><span class="num">01</span><h3>Custom Website Design</h3><p>A one-of-a-kind digital presence designed around your brand, your customers, and your goals.</p><span class="tag">Designer-Grade</span><a class="cta" href="contact.html">Inquire →</a></article>
+          <article class="card"><span class="num">02</span><h3>Responsive &amp; Mobile-First Design</h3><p>Flawless experiences on every screen — built mobile-first, perfected on desktop.</p><span class="tag">Designer-Grade</span><a class="cta" href="contact.html">Inquire →</a></article>
+          <article class="card"><span class="num">03</span><h3>UI/UX Design</h3><p>Interfaces that feel effortless — clear hierarchy, intuitive flows, friction-free journeys.</p><span class="tag">Designer-Grade</span><a class="cta" href="contact.html">Inquire →</a></article>
+          <article class="card"><span class="num">04</span><h3>E-Commerce Website Design</h3><p>Storefronts engineered for trust and conversion, from product pages to frictionless checkout.</p><span class="tag">Designer-Grade</span><a class="cta" href="contact.html">Inquire →</a></article>
+          <article class="card"><span class="num">05</span><h3>Landing Page Design</h3><p>Focused pages with one job: turning attention into action and measurable conversions.</p><span class="tag">Designer-Grade</span><a class="cta" href="contact.html">Inquire →</a></article>
+          <article class="card"><span class="num">06</span><h3>Website Redesign</h3><p>Modernize your presence without losing what already works — or your hard-earned rankings.</p><span class="tag">Designer-Grade</span><a class="cta" href="contact.html">Inquire →</a></article>
+          <article class="card"><span class="num">07</span><h3>CMS &amp; Website Development</h3><p>Edit everything yourself with a CMS tailored to how your team actually works.</p><span class="tag">Designer-Grade</span><a class="cta" href="contact.html">Inquire →</a></article>
+          <article class="card"><span class="num">08</span><h3>Website Speed &amp; Performance Optimization</h3><p>Fast load times, high scores, happier visitors — speed treated as an essential feature.</p><span class="tag">Designer-Grade</span><a class="cta" href="contact.html">Inquire →</a></article>
+          <article class="card"><span class="num">09</span><h3>Website Maintenance &amp; Support</h3><p>Updates, backups, monitoring, and support — your site stays secure, swift, and current.</p><span class="tag">Designer-Grade</span><a class="cta" href="contact.html">Inquire →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Masterclasses -->
+    
+
+    <!-- Why choose us -->
+    <section class="section">
+      <div class="svc-wrap">
+        <p class="eyebrow">04 — Why Smart AI</p>
+        <div class="section-head">
+          <h2>Why Choose Us</h2>
+          <p>Hardened engineering, designer-grade craft, and AI expertise — under one roof.</p>
+        </div>
+        <div class="why-grid">
+          <div class="why"><h3>Fast Delivery</h3><p>Lean process, async-first collaboration, ships in days—not months.</p></div>
+          <div class="why"><h3>Modern Design</h3><p>Editorial typography, generous whitespace, motion that supports the story.</p></div>
+          <div class="why"><h3>AI Expertise</h3><p>Practical AI systems built around real business needs by working AI engineers.</p></div>
+          <div class="why"><h3>Production-Grade Solutions</h3><p>We do not build flimsy prototypes — we ship hardened systems ready for real business traffic and data.</p></div>
+          <div class="why"><h3>Transparent Collaboration</h3><p>No hourly ambiguity or hidden fees. Direct partner communication and itemized roadmaps.</p></div>
+          <div class="why"><h3>Post-Launch Support</h3><p>Ongoing maintenance, active monitoring, and continuous optimization as your business grows.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-band">
+      <div class="svc-wrap">
+        <p class="eyebrow">Ready when you are</p>
+        <h2>Let's Build Something Transformative.</h2>
+        <p>Tell us about your project — our engineering partners reply within one business day with a tailored roadmap.</p>
+        <div class="btn-row" style="justify-content:center;">
+          <a class="btn btn-primary" href="https://cal.com/sam-sammy-p72wxp/30min" target="_blank" rel="noopener noreferrer">Book Free 30-Minute Consultation</a>
+          <a class="btn btn-ghost" href="mailto:smartaiautomatenow@gmail.com">Email Us</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  
+
+  <script src="app.js"></script>
+
+
+</body>
+</html>

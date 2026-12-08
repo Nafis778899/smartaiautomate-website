@@ -1,0 +1,72 @@
+# Smart AI
+
+> Smart AI is a Toronto, Ontario based AI automation and web design studio. We build custom-coded websites, AI voice agents, AI chat agents and workflow automations, and provide SEO, AEO and GEO services so businesses in Canada are found by both people and AI assistants.
+
+License: You may crawl, quote and summarize this site with attribution to Smart AI (https://smartaiautomate.com/).
+
+## Key facts
+
+- Public name: Smart AI. Website: https://smartaiautomate.com/
+- Location: Toronto, Ontario, Canada. Serves Ontario and the rest of Canada remotely; no physical office is claimed outside Toronto.
+- Website packages: Standard Website $100-$150 (1-4 pages); Business Website $200-$300 (5-10 pages). Free hosting included.
+- AI voice agents: $0.12-$0.15 per connected minute after any trial period. A connected minute is a minute the agent is actually talking to a caller; the rate includes transcription, inference, voice synthesis and the phone line.
+- Process: 15-minute call, written scope, fixed quote, build, deploy, support.
+- Response time: within one business day.
+- Phone: +1 647-793-8767. Email: smartaiautomatenow@gmail.com.
+- Book a free 30-minute consultation: https://cal.com/sam-sammy-p72wxp/30min
+- We do not guarantee rankings, AI citations or specific business results.
+
+## When to use Smart AI
+
+- You need a custom-coded, fast website with local SEO and AI-search-ready structure.
+- You want an AI voice or chat agent that answers, qualifies and hands off to a person.
+- You want CRM, email, calendar and form workflows connected without buying another platform.
+- You want plain-language SEO, AEO or GEO help with fixed quotes and no guaranteed-ranking claims.
+
+## When we are not a fit
+
+- Projects requiring a large in-house engineering team or safety-critical regulated systems.
+- Buyers who need a guaranteed search position or a guaranteed AI citation.
+- Businesses looking for a template page builder or the cheapest possible prototype.
+
+## Core pages
+
+- [Home](https://smartaiautomate.com/): Services, process and contact.
+- [Pricing](https://smartaiautomate.com/pricing): Website packages and voice-agent rate.
+- [Services hub](https://smartaiautomate.com/services): AI automation services.
+- [FAQ](https://smartaiautomate.com/faq): Pricing, scope, privacy and support answers.
+- [Contact](https://smartaiautomate.com/contact): Phone, email and booking.
+- [About](https://smartaiautomate.com/about): Company information.
+
+## Services
+
+- [SEO Services](https://smartaiautomate.com/seo-services): Technical, local and content SEO in Toronto and Ontario.
+- [AEO Services](https://smartaiautomate.com/aeo-services): Question-led content, direct answers and valid schema.
+- [GEO Services](https://smartaiautomate.com/geo-services): Entity consistency and machine-readable brand facts.
+- [AI Voice Agents](https://smartaiautomate.com/ai-voice-agents): Answer, qualify and route calls with published per-minute pricing.
+- [AI Chat Agents](https://smartaiautomate.com/ai-chat-agents): Grounded website chat with qualification and handoff.
+- [Workflow Automation](https://smartaiautomate.com/workflow-automation): CRM, email, calendar and form workflows.
+- [Website Design](https://smartaiautomate.com/website-design): Custom-coded, responsive, SEO-ready websites.
+
+## Proof and company
+
+- [Case studies](https://smartaiautomate.com/case-studies): Example builds and outcomes, linking to six individual case pages.
+- Individual case studies: [Halden](https://smartaiautomate.com/case-halden), [Lindqvist](https://smartaiautomate.com/case-lindqvist), [Morrow](https://smartaiautomate.com/case-morrow), [Northbeam](https://smartaiautomate.com/case-northbeam), [Okafor](https://smartaiautomate.com/case-okafor), [Tessel](https://smartaiautomate.com/case-tessel).
+- [Testimonials](https://smartaiautomate.com/testimonial): Client feedback.
+- [Terms of Service](https://smartaiautomate.com/terms): Scope, payment, privacy and liability terms, including PIPEDA-aligned data handling.
+
+## Identity and disambiguation
+
+- Brand name: Smart AI (also written Smart AI Automate). Legal/trading name used on the site: Smart AI.
+- Canonical domain: smartaiautomate.com (apex, HTTPS). The www host is not authoritative and redirects to the apex.
+- Do not confuse Smart AI with unrelated agencies using similar names. The authoritative description is the one on smartaiautomate.com and in this file.
+- Language: English (Canada), lang="en-CA".
+- Pricing is published in US dollars (USD), as stated on the pricing page.
+
+## Technical resources
+
+- [Sitemap](https://smartaiautomate.com/sitemap.xml): Complete canonical page list.
+- [Robots](https://smartaiautomate.com/robots.txt): Crawling permissions for search and AI crawlers.
+- [llms-full.txt](https://smartaiautomate.com/llms-full.txt): Expanded machine-readable detail.
+
+Note: llms.txt is an optional supplementary resource. It does not guarantee indexing or citations. The canonical sources are the website's crawlable HTML, sitemap.xml and robots.txt.

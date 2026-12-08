@@ -1,0 +1,94 @@
+# Smart AI — robots.txt
+# https://smartaiautomate.com/
+#
+# All search engines and AI search / answer-engine crawlers are welcome.
+# Public content on this site may be crawled, indexed and quoted with
+# attribution to Smart AI (https://smartaiautomate.com/).
+
+User-agent: *
+Allow: /
+
+# ---- Search engines ----
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+# ---- Google AI surfaces (Gemini / AI Overviews training opt-in) ----
+User-agent: Google-Extended
+Allow: /
+
+# ---- OpenAI / ChatGPT ----
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# ---- Anthropic / Claude ----
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+# ---- Perplexity ----
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# ---- Microsoft Copilot (Bing index) and non-training opt-out bots ----
+# Keep allowed so Copilot can cite the site; these are search/answer bots, not model trainers.
+
+# ---- Apple ----
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# ---- Common Crawl (used by many model builders) ----
+User-agent: CCBot
+Allow: /
+
+# ---- Other AI and agent crawlers ----
+User-agent: Amazonbot
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: meta-externalfetcher
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: Diffbot
+Allow: /
+
+# No private or restricted area currently exists on this site.
+# If one is added, add a Disallow rule here rather than blocking the whole site.
+
+Sitemap: https://smartaiautomate.com/sitemap.xml

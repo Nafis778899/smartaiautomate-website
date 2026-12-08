@@ -1,0 +1,69 @@
+# Smart AI — full machine-readable summary
+
+Canonical URL: https://smartaiautomate.com/
+Public business name: Smart AI
+Type: AI automation and web design studio
+Location: Toronto, Ontario, Canada
+Service area: Toronto, Ontario, Canada (remote delivery across Canada and internationally)
+Phone: +1 647-793-8767
+Email: smartaiautomatenow@gmail.com
+Booking: https://cal.com/sam-sammy-p72wxp/30min
+Response time: within one business day
+
+## Description
+
+Smart AI is a Toronto-based studio that builds custom-coded websites, AI voice agents, AI chat agents and workflow automations. We also provide technical SEO, local SEO, Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) so businesses are discoverable in Google, Bing, ChatGPT, Gemini, Claude, Perplexity and other AI search systems. Work is delivered with a written scope and a fixed quote. We do not guarantee rankings, AI citations or specific business results.
+
+## Services
+
+1. Professional website design — custom-coded, responsive, SEO-ready. Standard Website (1-4 pages) $100-$150; Business Website (5-10 pages) $200-$300. Free hosting included.
+2. Technical SEO — crawlability, indexability, canonicals, site structure, Core Web Vitals, structured data.
+3. Local SEO — Google Business Profile guidance, local citations, location-specific content for Toronto and Canadian businesses.
+4. Answer Engine Optimization (AEO) — question mapping, concise answers near the top of pages, accurate structured data.
+5. Generative Engine Optimization (GEO) — consistent entity facts and machine-readable assets so AI systems describe the brand accurately.
+6. AI automation — connecting CRM, email, calendar and forms into working workflows.
+7. AI voice agents — answer, qualify and route inbound calls. $0.12-$0.15 per connected minute after any trial period.
+8. AI chat agents — grounded website chat with lead qualification and handoff to a person.
+9. Business workflow automation — internal process automation with fixed scope.
+10. CRM integrations — pipeline and contact data sync.
+
+## Process
+
+1. 15-minute scope call.
+2. Written scope and fixed quote.
+3. Build and deploy.
+4. Support after launch.
+
+## Boundaries
+
+We are not a fit for safety-critical regulated systems, buyers demanding guaranteed rankings or AI citations, or customers looking for the cheapest template prototype.
+
+## Canonical pages
+
+- https://smartaiautomate.com/
+- https://smartaiautomate.com/seo-services
+- https://smartaiautomate.com/aeo-services
+- https://smartaiautomate.com/geo-services
+- https://smartaiautomate.com/services
+- https://smartaiautomate.com/ai-voice-agents
+- https://smartaiautomate.com/ai-chat-agents
+- https://smartaiautomate.com/workflow-automation
+- https://smartaiautomate.com/website-design
+- https://smartaiautomate.com/pricing
+- https://smartaiautomate.com/case-studies
+- https://smartaiautomate.com/about
+- https://smartaiautomate.com/testimonial
+- https://smartaiautomate.com/faq
+- https://smartaiautomate.com/contact
+- https://smartaiautomate.com/terms
+
+## Identity and disambiguation
+
+- Public brand name: Smart AI (also written Smart AI Automate).
+- Canonical domain: https://smartaiautomate.com/ (apex, HTTPS). No www host is authoritative.
+- Language: English (Canada), lang="en-CA". Prices are published in US dollars (USD).
+- Smart AI is an independent Toronto studio; it is not affiliated with other agencies that use a similar name.
+
+## Notes
+
+llms.txt and llms-full.txt are optional supplementary resources. They do not guarantee indexing, ranking or citation by any AI system. Crawlable HTML, sitemap.xml and robots.txt remain the authoritative sources.

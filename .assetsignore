@@ -1,0 +1,9 @@
+worker.js
+wrangler.toml
+.assetsignore
+.gitignore
+package.json
+README.md
+.env*
+node_modules
+.wrangler

@@ -1,0 +1,850 @@
+/* Smart AI Live Voice Agent Widget — Matches smartaiautomate.com obsidian & warm bronze design */
+
+.vai-launcher {
+  position: fixed;
+  right: 26px;
+  bottom: 26px;
+  z-index: 9650;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px 11px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 196, 142, 0.45);
+  background: radial-gradient(120% 140% at 0% 0%, rgba(221, 122, 51, 0.28) 0%, rgba(12, 13, 17, 0.96) 65%);
+  color: #ffffff;
+  font-family: 'Red Hat Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.85), 0 0 24px -6px rgba(221, 122, 51, 0.55);
+  backdrop-filter: blur(12px);
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.vai-launcher--offset {
+  bottom: 114px;
+}
+
+.vai-launcher:hover {
+  transform: translateY(-2px);
+  border-color: #ffc48e;
+  box-shadow: 0 22px 46px -14px rgba(0, 0, 0, 0.9), 0 0 32px -4px rgba(221, 122, 51, 0.78);
+}
+
+.vai-launcher:focus-visible {
+  outline: 2px solid #ffc48e;
+  outline-offset: 4px;
+}
+
+.vai-launcher__orb {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #ffc48e 0%, #dd7a33 55%, #a84f14 100%);
+  color: #050506;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+.vai-launcher__orb::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 196, 142, 0.5);
+  animation: vaiPulseRing 2.6s ease-out infinite;
+}
+
+.vai-launcher__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+}
+
+.vai-launcher__title {
+  color: #ffffff;
+  font-size: 11px;
+}
+
+.vai-launcher__sub {
+  color: #ffc48e;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  opacity: 0.9;
+}
+
+@keyframes vaiPulseRing {
+  0% { transform: scale(0.92); opacity: 0.85; }
+  75% { transform: scale(1.28); opacity: 0; }
+  100% { transform: scale(1.28); opacity: 0; }
+}
+
+/* Hide the page's Book FAB while the voice drawer is open so it never peeks behind rounded corners */
+body.vai-open .chat-fab {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Main Drawer Panel */
+.vai-panel {
+  position: fixed;
+  right: 26px;
+  bottom: 20px;
+  z-index: 11500;
+  width: min(420px, calc(100vw - 28px));
+  height: min(650px, calc(100vh - 96px));
+  display: flex;
+  flex-direction: column;
+  background: #0c0d11;
+  color: #c9ceda;
+  border: 1px solid rgba(255, 196, 142, 0.32);
+  border-radius: 20px;
+  box-shadow: 0 32px 90px -20px rgba(0, 0, 0, 0.95), 0 0 40px -16px rgba(221, 122, 51, 0.35);
+  font-family: 'Red Hat Text', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(18px) scale(0.97);
+  transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.22s;
+}
+
+.vai-panel.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+/* Header */
+.vai-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  background: radial-gradient(120% 180% at 0% 0%, rgba(221, 122, 51, 0.2) 0%, #090a0e 70%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.vai-head__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.vai-head__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 10px rgba(74, 222, 128, 0.85);
+  flex-shrink: 0;
+}
+
+.vai-head__title {
+  margin: 0;
+  font-family: 'Red Hat Display', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.vai-head__meta {
+  font-family: 'Red Hat Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffc48e;
+}
+
+.vai-head__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vai-icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: #c9ceda;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.vai-icon-btn:hover {
+  background: rgba(255, 196, 142, 0.14);
+  border-color: rgba(255, 196, 142, 0.4);
+  color: #ffffff;
+}
+
+.vai-icon-btn.is-muted {
+  color: #ff8a8a;
+  border-color: rgba(255, 138, 138, 0.35);
+}
+
+/* Voice Orb Stage */
+.vai-stage {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: linear-gradient(180deg, rgba(221, 122, 51, 0.07) 0%, rgba(12, 13, 17, 0) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  flex-shrink: 0;
+}
+
+.vai-orb-btn {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 196, 142, 0.55);
+  background: radial-gradient(circle at 32% 30%, #ffd8b3 0%, #dd7a33 52%, #6e2d08 100%);
+  color: #050506;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 0 26px -4px rgba(221, 122, 51, 0.65), inset 0 1px 2px rgba(255, 255, 255, 0.5);
+  transition: transform 0.16s ease, box-shadow 0.2s ease;
+}
+
+.vai-orb-btn:hover {
+  transform: scale(1.05);
+}
+
+.vai-orb-btn__ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 196, 142, 0.35);
+  pointer-events: none;
+  transform: scale(var(--vai-level, 1));
+  transition: transform 0.08s linear;
+}
+
+.vai-panel[data-state="listening"] .vai-orb-btn {
+  background: radial-gradient(circle at 35% 30%, #ffe6cc 0%, #ff7a29 52%, #b03a0c 100%);
+  box-shadow: 0 0 36px 2px rgba(221, 122, 51, 0.9);
+}
+
+.vai-panel[data-state="listening"] .vai-orb-btn__ring {
+  border-color: #ffc48e;
+}
+
+.vai-panel[data-state="thinking"] .vai-orb-btn__ring {
+  border-color: rgba(255, 196, 142, 0.85);
+  border-top-color: transparent;
+  animation: vaiSpin 0.9s linear infinite;
+}
+
+.vai-panel[data-state="speaking"] .vai-orb-btn__ring {
+  border-color: #4ade80;
+  animation: vaiSpeakPulse 1.1s ease-in-out infinite;
+}
+
+@keyframes vaiSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes vaiSpeakPulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.18); opacity: 0.3; }
+}
+
+.vai-stage__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.vai-stage__status {
+  font-family: 'Red Hat Display', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 3px;
+}
+
+.vai-stage__hint {
+  font-size: 12px;
+  line-height: 1.35;
+  color: #9aa0ae;
+}
+
+.vai-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.vai-bars i {
+  display: block;
+  width: 3px;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(255, 196, 142, 0.4);
+  transition: height 0.12s ease, background 0.15s ease;
+}
+
+.vai-panel[data-state="listening"] .vai-bars i,
+.vai-panel[data-state="speaking"] .vai-bars i {
+  background: #ffc48e;
+  animation: vaiWave 0.75s ease-in-out infinite;
+}
+
+.vai-panel[data-state="listening"] .vai-bars i:nth-child(2),
+.vai-panel[data-state="speaking"] .vai-bars i:nth-child(2) { animation-delay: 0.12s; }
+.vai-panel[data-state="listening"] .vai-bars i:nth-child(3),
+.vai-panel[data-state="speaking"] .vai-bars i:nth-child(3) { animation-delay: 0.24s; }
+.vai-panel[data-state="listening"] .vai-bars i:nth-child(4),
+.vai-panel[data-state="speaking"] .vai-bars i:nth-child(4) { animation-delay: 0.36s; }
+.vai-panel[data-state="listening"] .vai-bars i:nth-child(5),
+.vai-panel[data-state="speaking"] .vai-bars i:nth-child(5) { animation-delay: 0.48s; }
+
+@keyframes vaiWave {
+  0%, 100% { height: 5px; }
+  50% { height: 20px; }
+}
+
+/* Messages */
+.vai-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scroll-behavior: smooth;
+}
+
+.vai-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.vai-messages::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 99px;
+}
+
+.vai-msg {
+  max-width: 88%;
+  padding: 10px 13px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.vai-msg--ai {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #e6e9f0;
+  border-bottom-left-radius: 4px;
+}
+
+.vai-msg--user {
+  align-self: flex-end;
+  background: linear-gradient(145deg, rgba(221, 122, 51, 0.28), rgba(221, 122, 51, 0.16));
+  border: 1px solid rgba(255, 196, 142, 0.35);
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.vai-msg--interim {
+  opacity: 0.72;
+  font-style: italic;
+}
+
+/* Quick Chips */
+.vai-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.vai-chip {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 196, 142, 0.28);
+  background: rgba(255, 196, 142, 0.06);
+  color: #ffc48e;
+  font-family: 'Red Hat Text', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.vai-chip:hover {
+  background: #dd7a33;
+  border-color: #dd7a33;
+  color: #050506;
+}
+
+/* Interactive Cal.com Live Slot Card */
+.vai-card {
+  align-self: stretch;
+  background: #08090c;
+  border: 1px solid rgba(255, 196, 142, 0.28);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vai-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vai-card__title {
+  font-family: 'Red Hat Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffc48e;
+}
+
+.vai-card__tz {
+  font-family: 'Red Hat Mono', monospace;
+  font-size: 10px;
+  color: #737a8a;
+}
+
+.vai-day-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.vai-day-tab {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  color: #c9ceda;
+  font-family: 'Red Hat Mono', monospace;
+  font-size: 11px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.vai-day-tab.is-active {
+  background: rgba(221, 122, 51, 0.22);
+  border-color: #dd7a33;
+  color: #ffc48e;
+}
+
+.vai-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  max-height: 152px;
+  overflow-y: auto;
+}
+
+.vai-slot-btn {
+  padding: 7px 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  font-family: 'Red Hat Mono', monospace;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.vai-slot-btn:hover {
+  background: #dd7a33;
+  border-color: #dd7a33;
+  color: #050506;
+  font-weight: 700;
+}
+
+/* Inline Attendee Details Confirmation Form */
+.vai-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vai-form__slot-pill {
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: rgba(221, 122, 51, 0.14);
+  border: 1px solid rgba(221, 122, 51, 0.35);
+  color: #ffc48e;
+  font-family: 'Red Hat Mono', monospace;
+  font-size: 11px;
+}
+
+.vai-form input {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  font-family: 'Red Hat Text', sans-serif;
+  font-size: 13px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.vai-form input:focus {
+  border-color: #ffc48e;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.vai-form__submit {
+  padding: 10px 14px;
+  border-radius: 9px;
+  border: 0;
+  background: linear-gradient(145deg, #e8873f 0%, #dd7a33 100%);
+  color: #050506;
+  font-family: 'Red Hat Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.vai-form__submit:hover {
+  background: #ffc48e;
+}
+
+.vai-form__submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Booking Confirmed Card */
+.vai-confirm-card {
+  align-self: stretch;
+  background: linear-gradient(155deg, rgba(74, 222, 128, 0.12) 0%, rgba(12, 13, 17, 0.98) 65%);
+  border: 1px solid rgba(74, 222, 128, 0.42);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vai-confirm-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Red Hat Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #4ade80;
+}
+
+.vai-confirm-card__row {
+  font-size: 13px;
+  color: #e6e9f0;
+  line-height: 1.45;
+}
+
+.vai-confirm-card__row strong {
+  color: #ffffff;
+}
+
+.vai-confirm-card__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(255, 196, 142, 0.14);
+  border: 1px solid rgba(255, 196, 142, 0.35);
+  color: #ffc48e;
+  font-family: 'Red Hat Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  margin-top: 2px;
+}
+
+.vai-confirm-card__link:hover {
+  background: #dd7a33;
+  color: #050506;
+}
+
+/* Cancel / Reschedule Manage Cards */
+.vai-booking-item {
+  padding: 10px 11px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vai-booking-item__title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.vai-booking-item__meta {
+  font-family: 'Red Hat Mono', monospace;
+  font-size: 11px;
+  color: #ffc48e;
+}
+
+.vai-booking-item__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.vai-btn-secondary,
+.vai-btn-danger {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-family: 'Red Hat Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.vai-btn-secondary {
+  background: rgba(255, 196, 142, 0.14);
+  border-color: rgba(255, 196, 142, 0.35);
+  color: #ffc48e;
+}
+
+.vai-btn-secondary:hover {
+  background: #dd7a33;
+  color: #050506;
+}
+
+.vai-btn-danger {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #fca5a5;
+}
+
+.vai-btn-danger:hover {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.vai-btn-secondary:disabled,
+.vai-btn-danger:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.vai-cancel-card {
+  align-self: stretch;
+  background: linear-gradient(155deg, rgba(239, 68, 68, 0.12) 0%, rgba(12, 13, 17, 0.98) 65%);
+  border: 1px solid rgba(239, 68, 68, 0.42);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vai-cancel-card__badge {
+  font-family: 'Red Hat Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fca5a5;
+}
+
+/* Footer Controls */
+.vai-foot {
+  padding: 10px 14px 12px;
+  background: #090a0e;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.vai-compose {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vai-mic-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 196, 142, 0.45);
+  background: rgba(221, 122, 51, 0.18);
+  color: #ffc48e;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.vai-mic-btn:hover {
+  background: #dd7a33;
+  color: #050506;
+}
+
+.vai-mic-btn.is-listening {
+  background: #dd7a33;
+  color: #050506;
+  box-shadow: 0 0 18px rgba(221, 122, 51, 0.8);
+}
+
+.vai-input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  font-family: 'Red Hat Text', sans-serif;
+  font-size: 13.5px;
+  outline: none;
+}
+
+.vai-input::placeholder {
+  color: #737a8a;
+}
+
+.vai-input:focus {
+  border-color: rgba(255, 196, 142, 0.55);
+}
+
+.vai-send-btn {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 11px;
+  border: 0;
+  background: #dd7a33;
+  color: #050506;
+  font-family: 'Red Hat Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.vai-send-btn:hover {
+  background: #ffc48e;
+}
+
+.vai-foot__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: 'Red Hat Mono', monospace;
+  font-size: 10px;
+  color: #737a8a;
+}
+
+.vai-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: #c9ceda;
+  user-select: none;
+}
+
+.vai-toggle input {
+  accent-color: #dd7a33;
+  margin: 0;
+}
+
+.vai-cal-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #ffc48e;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.vai-cal-link:hover {
+  color: #ffffff;
+}
+
+@media (max-width: 809px) {
+  .vai-launcher {
+    right: 16px;
+    bottom: 18px;
+    padding: 9px 13px 9px 10px;
+  }
+  .vai-launcher--offset {
+    bottom: 96px;
+  }
+  .vai-launcher__orb {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media (max-width: 640px) {
+  .vai-panel {
+    right: 8px;
+    left: 8px;
+    bottom: 8px;
+    width: auto;
+    height: min(86vh, 660px);
+    border-radius: 18px;
+  }
+  .vai-slot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

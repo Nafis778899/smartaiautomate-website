@@ -1,0 +1,14 @@
+name = "smartaiautomate-website"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+[assets]
+directory = "./"
+binding = "ASSETS"
+not_found_handling = "404-page"
+run_worker_first = ["/api/*"]
+
+[vars]
+CAL_EVENT_TYPE_ID = "2715371"
+CAL_BOOKING_URL = "https://cal.com/sam-sammy-p72wxp/30min"
+CAL_TIMEZONE = "America/Toronto"

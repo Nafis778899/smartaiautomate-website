@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Website &amp; AI Pricing | Mobile | Smart AI</title>
+  <meta name="description" content="Clear pricing for Toronto businesses: custom websites $100-$300, AI voice agents $0.12-$0.15 per connected minute, free hosting included.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700;800;900&family=Red+Hat+Mono:wght@400;500;600&family=Red+Hat+Text:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root {
+      /* Tokens copied from the Home page */
+      --home-bg: #050506;
+      --home-surface: #0c0d11;
+      --home-white: #ffffff;
+      --home-cream: #eceae4;
+      --home-silver: #c9ceda;
+      --home-muted: #737a8a;
+      --home-orange: #dd7a33;
+      --home-orange-light: #ffc48e;
+      --home-border: rgba(255, 255, 255, 0.08);
+      --accent: var(--home-orange-light);
+      --accent-2: var(--home-orange);
+      --text: var(--home-white);
+      --body: var(--home-silver);
+      --muted: var(--home-muted);
+      --border: var(--home-border);
+    }
+    html, body { background: var(--home-bg) !important; }
+    html { overflow-x: hidden !important; }
+    .price-page { background: var(--home-bg); color: var(--text); font-family: 'Red Hat Text', sans-serif; overflow: hidden; }
+    .price-page *, .price-page *::before, .price-page *::after { box-sizing: border-box; }
+    .price-wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+
+    /* Nav fixes (styles.css otherwise absolutely centers links over the logo) */
+    [data-framer-name="Hero"] > [data-framer-name="Halo"] { position: absolute !important; pointer-events: none; z-index: 0; }
+    [data-framer-name="Nav"] [data-framer-name="Links"] { position: static !important; left: auto !important; transform: none !important; }
+    [data-framer-name="Nav"] .brand-mark { white-space: nowrap !important; text-decoration: none !important; font-size: 17px; }
+    @media (min-width: 810px) and (max-width: 1180px) {
+      [data-framer-name="Nav"] [data-framer-name="Bar"] { padding: 0 18px !important; gap: 12px !important; }
+      [data-framer-name="Nav"] [data-framer-name="Links"] { gap: 16px !important; }
+      [data-framer-name="Nav"] [data-framer-name="Links"] a { font-size: 11px !important; letter-spacing: .02em !important; }
+    }
+
+    /* Hero */
+    [data-framer-name="Hero"] { position: relative; padding: 28px 0 16px; border-bottom: 1px solid var(--border); }
+    .hero-inner { position: relative; z-index: 1; text-align: center; }
+    .eyebrow { font-family: 'Red Hat Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+    .hero-inner h1 { font-family: 'Red Hat Display', sans-serif; font-size: clamp(34px, 3.6vw, 48px); font-weight: 800; line-height: 1.04; letter-spacing: -.04em; color: #fff; margin: 0 0 10px; }
+    .hero-inner h1 .accent { color: var(--accent); }
+    .hero-lede { font-size: 14px; line-height: 1.45; color: var(--body); max-width: 760px; margin: 0 auto; }
+    /* Show the headline immediately — the global hero reveal animation hides it briefly */
+    .price-page section[data-framer-name="Hero"] h1 {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+      line-height: 1.04 !important;
+      font-size: clamp(32px, 3.2vw, 44px) !important;
+    }
+
+    /* Vertical beams, matching the Home page rails */
+    .pricing-rail {
+      position: absolute; top: 0; bottom: 0; width: 1px;
+      background: rgba(255, 255, 255, 0.07);
+      overflow: hidden; pointer-events: none; z-index: 0;
+    }
+    .pricing-rail--left { left: 14%; }
+    .pricing-rail--right { right: 14%; }
+    .pricing-beam {
+      position: absolute; left: 0; right: 0; height: 160px;
+      background: linear-gradient(180deg, transparent 0%, rgba(255, 196, 142, 0.85) 50%, transparent 100%);
+      animation: pricingBeam 4.5s linear infinite;
+    }
+    .pricing-rail--right .pricing-beam { animation-delay: -2.2s; }
+    @keyframes pricingBeam {
+      0% { transform: translateY(-160px); }
+      100% { transform: translateY(100vh); }
+    }
+    @media (max-width: 809px) {
+      .pricing-rail--left { left: 6%; }
+      .pricing-rail--right { right: 6%; }
+    }
+
+    .free-hosting {
+      margin: 8px 0 0;
+      font-family: 'Red Hat Mono', monospace;
+      font-size: 12px; font-weight: 600; letter-spacing: .12em;
+      text-transform: uppercase; color: #ffc48e;
+    }
+
+    /* Ticket cards */
+    .tickets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 16px 0 10px; align-items: start; }
+    .ticket {
+      position: relative;
+      background: var(--home-surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 34px 22px 18px;
+      text-align: center;
+      box-shadow: 0 24px 60px -30px rgba(0,0,0,.8);
+      transition: transform .5s cubic-bezier(.2,.8,.2,1), border-color .3s ease;
+    }
+    .ticket.featured { border-color: rgba(221,122,51,.45); box-shadow: 0 28px 70px -30px rgba(221,122,51,.28); }
+    @media (min-width: 981px) {
+      .ticket:nth-child(1) { transform: rotate(-3deg); }
+      .ticket:nth-child(2) { transform: translateY(-22px); }
+      .ticket:nth-child(3) { transform: rotate(3deg); }
+      .ticket:hover { transform: translateY(-12px) rotate(0deg); border-color: var(--accent); }
+    }
+    /* Cards tilt on hover/tap on both desktop and mobile */
+    .tickets .ticket:hover,
+    .tickets .ticket:active {
+      transform: translateY(-12px) rotate(-2deg) !important;
+      border-color: var(--accent) !important;
+    }
+    .tickets .ticket:nth-child(2):hover,
+    .tickets .ticket:nth-child(2):active {
+      transform: translateY(-16px) rotate(2deg) !important;
+    }
+    .tickets .ticket:nth-child(3):hover,
+    .tickets .ticket:nth-child(3):active {
+      transform: translateY(-12px) rotate(2deg) !important;
+    }
+
+    /* Perforated ticket edges */
+    .ticket::before, .ticket::after {
+      content: ""; position: absolute; left: 0; right: 0; height: 12px; pointer-events: none;
+      background: radial-gradient(circle at 7px 7px, var(--home-bg) 7px, transparent 7.5px) repeat-x;
+      background-size: 14px 14px;
+    }
+    .ticket::before { top: -1px; }
+    .ticket::after { bottom: -1px; }
+    .badge {
+      position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+      font-family: 'Red Hat Mono', monospace; font-size: 9px; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--home-bg); background: var(--accent); padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .ticket h2 { font-family: 'Red Hat Display', sans-serif; font-size: 21px; font-weight: 600; letter-spacing: -.03em; color: #fff; margin: 0; }
+    .rule { width: 34px; height: 1px; background: var(--accent); margin: 8px auto 12px; opacity: .7; }
+    .price { font-family: 'Red Hat Display', sans-serif; font-size: 62px; font-weight: 700; line-height: 1; letter-spacing: -.05em; color: var(--accent); margin: 0; }
+    .per { display: block; font-family: 'Red Hat Text', sans-serif; font-style: italic; font-size: 14px; font-weight: 300; color: var(--muted); margin-top: 6px; }
+    .price--range { font-size: clamp(28px, 2.4vw, 34px); letter-spacing: -.04em; }
+    .price--text { font-size: clamp(24px, 2.2vw, 30px); letter-spacing: -.035em; }
+    .plan-sub { font-family: 'Red Hat Mono', monospace; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 4px 0 0; }
+    .rate { margin: 8px 0 0; font-family: 'Red Hat Display', sans-serif; font-size: 15px; font-weight: 600; color: var(--accent); }
+    .rate span { font-family: 'Red Hat Text', sans-serif; font-size: 11px; font-style: italic; font-weight: 300; color: var(--muted); }
+    .fineprint { margin: -2px 0 12px; font-size: 10.5px; line-height: 1.35; color: var(--muted); text-align: left; }
+    .explainer { margin: 0 0 12px; font-size: 11px; line-height: 1.4; color: var(--body); text-align: left; }
+    .divider { height: 1px; background: var(--border); margin: 13px 0; }
+    .features { list-style: none; padding: 0; margin: 0 0 12px; text-align: left; }
+    .features li { position: relative; padding-left: 15px; margin-bottom: 5px; font-size: 11.5px; line-height: 1.3; color: var(--body); }
+    .features li::before { content: ""; position: absolute; left: 0; top: 5px; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+    .subscribe {
+      display: inline-block; width: 100%; padding: 9px 14px; border: none; cursor: pointer;
+      background: rgba(255,255,255,.08); color: var(--text);
+      border-radius: 3px; font-family: 'Red Hat Text', sans-serif; font-size: 12px; font-weight: 600;
+      transition: background .3s ease, color .3s ease;
+    }
+    .featured .subscribe { background: var(--accent); color: var(--home-bg); }
+    .subscribe:hover { background: var(--accent); color: var(--home-bg); }
+
+    /* Surprise button */
+    .surprise-wrap { text-align: center; padding: 0 0 16px; }
+    .surprise {
+      display: inline-block; border: none; cursor: pointer;
+      background: var(--accent-2); color: var(--home-bg);
+      font-family: 'Red Hat Text', sans-serif; font-size: 12px; font-weight: 700;
+      padding: 9px 18px; border-radius: 999px;
+      box-shadow: 0 14px 34px -12px rgba(221,122,51,.6);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .surprise:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -12px rgba(221,122,51,.7); }
+    .surprise-note { margin-top: 8px; font-family: 'Red Hat Mono', monospace; font-size: 11px; letter-spacing: .1em; color: var(--muted); }
+
+    @media (max-width: 980px) {
+      .tickets { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; gap: 18px; padding: 28px 0 20px; }
+      .ticket { padding: 42px 26px 24px; }
+    }
+    @media (max-width: 640px) {
+      .price-wrap { padding: 0 20px; }
+      [data-framer-name="Hero"] { padding: 28px 0 18px; }
+      .hero-inner h1 { font-size: 34px; }
+      .surprise-wrap { padding-bottom: 18px; }
+    }
+  </style>
+<meta name="author" content="Smart AI">
+<meta name="robots" content="noindex, follow">
+<meta name="keywords" content="AI automation Toronto, AI voice agents, custom web design Toronto, local SEO, generative engine optimization, GEO, AEO, answer engine optimization, AI search optimization, ChatGPT, Gemini, Grok, Claude, Perplexity, Bing, Google, workflow automation, responsive websites, Toronto web design">
+<meta name="geo.region" content="CA-ON">
+<meta name="geo.placename" content="Toronto, Ontario, Canada">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Smart AI">
+    <meta property="og:image" content="https://framerusercontent.com/images/J0I1EBzxvb4aCJrBTNynAufj3E.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Smart AI — AI automation, web design and AI search services in Toronto, Canada">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://framerusercontent.com/images/J0I1EBzxvb4aCJrBTNynAufj3E.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","telephone":"+16477938767","contactPoint":{"@type":"ContactPoint","telephone":"+16477938767","email":"smartaiautomatenow@gmail.com","contactType":"sales","areaServed":"CA","availableLanguage":["en"]},"potentialAction":{"@type":"ReserveAction","name":"Book a 30-minute consultation","target":{"@type":"EntryPoint","urlTemplate":"https://cal.com/sam-sammy-p72wxp/30min","actionPlatform":["http://schema.org/DesktopWebPlatform","http://schema.org/MobileWebPlatform"]},"result":{"@type":"Reservation","name":"30-minute AI and web design consultation"}},"@id":"https://smartaiautomate.com/#organization","name":"Smart AI","url":"https://smartaiautomate.com/","email":"smartaiautomatenow@gmail.com","description":"Toronto-based AI automation and web design studio.","areaServed":{"@type":"City","name":"Toronto"},"address":{"@type":"PostalAddress","addressLocality":"Toronto","addressRegion":"ON","addressCountry":"CA"},"logo":{"@type":"ImageObject","url":"https://framerusercontent.com/images/cv4OlS3Zkl9rhrHmbbdmGzlC6hU.png"}},{"@type":"WebSite","@id":"https://smartaiautomate.com/#website","url":"https://smartaiautomate.com/","name":"Smart AI","publisher":{"@id":"https://smartaiautomate.com/#organization"},"inLanguage":"en-CA"},{"@type":"WebPage","@id":"https://smartaiautomate.com/pricing#webpage","url":"https://smartaiautomate.com/pricing","name":"Pricing — Smart AI Automation | Web Design & AI Voice Agents, Toronto","description":"Smart AI is a Toronto-based AI automation and web design studio. We build custom-coded responsive websites, AI voice agents and workflow automations with local SEO, GEO and AEO optimization so businesses are found by Google, Bing, ChatGPT, Gemini, Grok, Claude and Perplexity. Transparent pricing from $100.","isPartOf":{"@id":"https://smartaiautomate.com/#website"},"about":{"@id":"https://smartaiautomate.com/#organization"},"inLanguage":"en-CA"},{"@type":"Service","name":"AI automation, web design and search optimization","serviceType":"AI automation, web design, SEO, AEO, GEO and AI voice agents","provider":{"@id":"https://smartaiautomate.com/#organization"},"areaServed":[{"@type":"City","name":"Toronto"},{"@type":"AdministrativeArea","name":"Ontario"},{"@type":"Country","name":"Canada"}],"offers":{"@type":"Offer","priceRange":"$100-$300"},"@id":"https://smartaiautomate.com/pricing#service","url":"https://smartaiautomate.com/pricing"}]}</script>
+<meta property="og:title" content="Website &amp; AI Pricing | Mobile | Smart AI">
+<link rel="canonical" href="https://smartaiautomate.com/pricing">
+<meta property="og:url" content="https://smartaiautomate.com/pricing">
+<meta property="og:description" content="Clear pricing for Toronto businesses: custom websites $100-$300, AI voice agents $0.12-$0.15 per connected minute, free hosting included.">
+<meta name="twitter:title" content="Website &amp; AI Pricing | Mobile | Smart AI">
+<meta name="twitter:description" content="Clear pricing for Toronto businesses: custom websites $100-$300, AI voice agents $0.12-$0.15 per connected minute, free hosting included.">
+
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="shortcut icon" href="favicon.svg">
+</head>
+<body class="price-page">
+
+  <!-- Nav (project structure so app.js menu + hover work) -->
+  <div data-framer-name="Nav">
+    <div data-framer-name="Bar" style="display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:72px;gap:18px;">
+      <a href="index.html" class="brand-mark"><span class="logo-dots"><i></i><i></i><i></i></span><span class="logo-smart">smart</span><span class="logo-ai">ai</span></a>
+      <div data-framer-name="Links" style="display:flex;align-items:center;gap:28px;">
+        <div><a name="Home" href="index.html">Home</a></div>
+        <div><a name="Services" href="services.html">Services</a></div>
+        <div><a name="Testimonial" href="testimonial.html">Testimonial</a></div>
+        <div><a name="Case studies" href="about.html">About</div>
+        <div><a name="Pricing" href="pricing.html">Pricing</a></div>
+        <div><a name="Contact" href="contact.html">Contact Us</a></div>
+      </div>
+      <div data-framer-name="Actions" style="display:flex;align-items:center;gap:10px;">
+        <a name="Client login" href="faq.html">FAQ</a>
+        <a name="Book a call" href="https://cal.com/sam-sammy-p72wxp/30min" target="_blank" rel="noopener noreferrer">Book Consultation</a>
+        <div data-framer-name="Menu Trigger" data-highlight="true" tabindex="0" role="button" aria-label="Open menu" style="position:relative;width:44px;height:44px;background:rgba(255,255,255,0.08);border-radius:12px;cursor:pointer;flex:0 0 auto;"><div data-framer-name="Line Top" style="position:absolute;left:13px;top:18px;width:18px;height:2px;background:#fff;border-radius:1px;transform:none;"></div><div data-framer-name="Line Bottom" style="position:absolute;left:13px;bottom:18px;width:18px;height:2px;background:#fff;border-radius:1px;transform:none;"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section data-framer-name="Hero">
+      <div data-framer-name="Halo"></div>
+      <div class="pricing-rail pricing-rail--left"><span class="pricing-beam"></span></div>
+      <div class="pricing-rail pricing-rail--right"><span class="pricing-beam"></span></div>
+      <div class="price-wrap hero-inner">
+        <p class="eyebrow">Simple, transparent pricing</p>
+        <h1>Built for local business, <span class="accent">priced plainly.</span></h1>
+        <p class="hero-lede">Custom-coded websites and AI voice agents. No themes, no page builders, no hidden fees — just clear numbers and work that shows up.</p>
+      </div>
+    </section>
+
+    <section class="price-wrap">
+      <div class="tickets">
+        <article class="ticket">
+          <h2>Standard Website</h2>
+          <p class="plan-sub">Package &middot; 1–4 pages</p>
+          <div class="rule"></div>
+          <p class="price price--range">$100–$150</p>
+          <p class="free-hosting">Free Hosting</p>
+          <div class="divider"></div>
+          <ul class="features">
+            <li>Home, About, Services, and Contact pages</li>
+            <li>Fully custom-coded, responsive build, with no theme or page builder</li>
+            <li>Local SEO setup: titles, descriptions, and service area details</li>
+            <li>A working contact form</li>
+            <li>One round of revisions</li>
+            <li>Deployment to fast, low-cost hosting (e.g. Cloudflare)</li>
+          </ul>
+          <p class="fineprint">Assumes your content and visual direction are provided by you or your designer.</p>
+          <button class="subscribe" type="button" aria-label="Book a 30-minute consultation">Get started</button>
+        </article>
+
+        <article class="ticket featured">
+          <span class="badge">Recommended</span>
+          <h2>Business Website</h2>
+          <p class="plan-sub">5–10 pages</p>
+          <div class="rule"></div>
+          <p class="price price--range">$200–$300</p>
+          <p class="free-hosting">Free Hosting</p>
+          <div class="divider"></div>
+          <ul class="features">
+            <li>Home, About, Services, Contact and more pages</li>
+            <li>Fully custom-coded, responsive build, with no theme or page builder</li>
+            <li>Local SEO setup: titles, descriptions, and service area details</li>
+            <li>A working contact form</li>
+            <li>One round of revisions</li>
+            <li>Deployment to fast, low-cost hosting (e.g. Cloudflare)</li>
+          </ul>
+          <p class="fineprint">Assumes your content and visual direction are provided by you or your designer.</p>
+          <button class="subscribe" type="button" onclick="window.open('https://cal.com/sam-sammy-p72wxp/30min','_blank','noopener');return false;">Request a quote</button>
+        </article>
+
+        <article class="ticket">
+          <h2>AI Voice Agent</h2>
+          <p class="plan-sub">Never miss a call</p>
+          <div class="rule"></div>
+          <p class="price price--text">First week free</p>
+          <p class="rate">$0.12–$0.15 <span>/ connected minute after that</span></p>
+          <div class="divider"></div>
+          <p class="explainer">A connected minute is a minute where the agent is actually talking to a caller. It bundles everything: transcription, model inference, voice synthesis, and the phone line. In our deployments that all-in figure is $0.12–$0.15 per connected minute. When you compare AI voice agent pricing across vendors, normalize every quote to this one number. If a vendor can't give it to you on your own call traffic, they're quoting a platform sticker price, not the cost of running your calls.</p>
+          <button class="subscribe" type="button" onclick="window.open('https://cal.com/sam-sammy-p72wxp/30min','_blank','noopener');return false;">Book a call</button>
+        </article>
+      </div>
+
+      <div class="surprise-wrap">
+        <button class="surprise" type="button" id="surpriseBtn">Click for surprise!</button>
+        <p class="surprise-note" id="surpriseNote">A little something extra, just for you.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      var btn = document.getElementById('surpriseBtn');
+      var note = document.getElementById('surpriseNote');
+      var messages = [
+        'You found the secret — talk to us and get a free audit.',
+        'Surprise! Your first consultation is on us.',
+        'Nice click. Book a call and mention “surprise”.',
+        'Boom — a free workflow teardown awaits.'
+      ];
+      var i = 0;
+      if (btn && note) btn.addEventListener('click', function () {
+        note.textContent = messages[i % messages.length];
+        i += 1;
+      });
+      document.querySelectorAll('.subscribe').forEach(function (b) {
+        if (b.hasAttribute('onclick')) return;
+        b.addEventListener('click', function () {
+          var label = (b.textContent || '').toLowerCase();
+          window.open('https://cal.com/sam-sammy-p72wxp/30min', '_blank', 'noopener');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
